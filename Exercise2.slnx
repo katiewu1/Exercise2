@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="Exercise2.Abstractions/Exercise2.Abstractions.csproj" />
+  <Project Path="Exercise2.Helpers/Exercise2.Helpers.csproj" />
   <Project Path="Exercise2/Exercise2.csproj" />
 </Solution>
