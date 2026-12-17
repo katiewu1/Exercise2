@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO.Pipes;
 using System.Text;
 using Exercise2.Abstractions;
 using Exercise2.Helpers;
@@ -33,9 +34,7 @@ namespace Exercise2
                         CheckTicketPrice();
                         break;
                     case MenuHelpers.GroupPricing:
-                        // View group pricing. 
-                        // Ask the user for the number of people in their group and calculate the total cost.
-                        // Print the number of people and the total cost to the console.
+                        GetGroupPricing();
                         break;
                     case MenuHelpers.PrintInput10Times:
                         // Print your input ten times. for-loop. Without new line, example output: 1. Input, 2. Input, 3. Input...
@@ -56,17 +55,45 @@ namespace Exercise2
 
             if (age < 20)
             {
-                _ui.Print("Youth ticket price: 80 kr");
-
+                _ui.Print($"Youth ticket price: {TicketPriceHelpers.Youth} kr");
             }
             else if (age > 64)
             {
-                _ui.Print("Senior ticket price: 90 kr");
+                _ui.Print($"Senior ticket price: {TicketPriceHelpers.Senior} kr");
             }
             else
             {
-                _ui.Print("Adult ticket price: 120 kr");
+                _ui.Print($"Adult ticket price: {TicketPriceHelpers.Adult} kr");
             }
+        }
+
+        private void GetGroupPricing()
+        {
+            uint NumberOfPeople = Util.AskForUInt("How many people are in your group?", _ui);
+
+            uint[] ageOfPeople = new uint[NumberOfPeople];
+            uint totalCost = 0;
+
+            for (int i = 0; i < NumberOfPeople; i++)
+            {
+                ageOfPeople[i] = Util.AskForUInt($"What is the age of person {i + 1}?", _ui);
+
+                if (ageOfPeople[i] < 20)
+                {
+                    totalCost += TicketPriceHelpers.Youth;
+                }
+                else if (ageOfPeople[i] > 64)
+                {
+                    totalCost += TicketPriceHelpers.Senior;
+                }
+                else
+                {
+                    totalCost += TicketPriceHelpers.Adult;
+                }
+            }
+
+            _ui.Print($"Number of people: {NumberOfPeople}");
+            _ui.Print($"Total cost: {totalCost} kr");
         }
 
         private void ShowMainMenu()
