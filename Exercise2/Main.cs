@@ -30,7 +30,7 @@ namespace Exercise2
                         contiuneApp = false;
                         break;
                     case MenuHelpers.TicketPrice:
-                        // Validate age (check if the person is a senior, youth or adult). Nested if
+                        CheckTicketPrice();
                         break;
                     case MenuHelpers.GroupPricing:
                         // View group pricing. 
@@ -50,9 +50,28 @@ namespace Exercise2
             }
         }
 
+        private void CheckTicketPrice()
+        {
+            uint age = Util.AskForUInt("What is your age?", _ui);
+
+            if (age < 20)
+            {
+                _ui.Print("Youth ticket price: 80 kr");
+
+            }
+            else if (age > 64)
+            {
+                _ui.Print("Senior ticket price: 90 kr");
+            }
+            else
+            {
+                _ui.Print("Adult ticket price: 120 kr");
+            }
+        }
+
         private void ShowMainMenu()
         {
-            _ui.Print($"Welcome to LexNet Exercise 2!{Environment.NewLine}Please select an option from the menu below.{Environment.NewLine}{Environment.NewLine}" +
+            _ui.Print($"{Environment.NewLine}Welcome to LexNet Exercise 2!{Environment.NewLine}Please select an option from the menu below.{Environment.NewLine}" +
                 $"{MenuHelpers.Exit}.Exit{Environment.NewLine}" +
                 $"{MenuHelpers.TicketPrice}.Check ticket price{Environment.NewLine}" +
                 $"{MenuHelpers.GroupPricing}.View group pricing{Environment.NewLine}" +

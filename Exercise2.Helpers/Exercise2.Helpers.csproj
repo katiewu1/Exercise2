@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Exercise2.Abstractions\Exercise2.Abstractions.csproj" />
+  </ItemGroup>
+
 </Project>
