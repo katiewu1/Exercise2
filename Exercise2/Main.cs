@@ -1,9 +1,10 @@
-﻿using System;
+﻿using Exercise2.Abstractions;
+using Exercise2.Helpers;
+using System;
 using System.Collections.Generic;
 using System.IO.Pipes;
 using System.Text;
-using Exercise2.Abstractions;
-using Exercise2.Helpers;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Exercise2
 {
@@ -37,7 +38,7 @@ namespace Exercise2
                         GetGroupPricing();
                         break;
                     case MenuHelpers.PrintInput10Times:
-                        // Print your input ten times. for-loop. Without new line, example output: 1. Input, 2. Input, 3. Input...
+                        PrintInput10Times();
                         break;
                     case MenuHelpers.PrintThirdWord:
                         // User input a sentence, use Split(char). Split the sentence after each whitespace. Input should be saved as a var.
@@ -52,19 +53,9 @@ namespace Exercise2
         private void CheckTicketPrice()
         {
             uint age = Util.AskForUInt("What is your age?", _ui);
+            var (Category, Price) = TicketPriceHelpers.GetTicketInfo(age);
 
-            if (age < 20)
-            {
-                _ui.Print($"Youth ticket price: {TicketPriceHelpers.Youth} kr");
-            }
-            else if (age > 64)
-            {
-                _ui.Print($"Senior ticket price: {TicketPriceHelpers.Senior} kr");
-            }
-            else
-            {
-                _ui.Print($"Adult ticket price: {TicketPriceHelpers.Adult} kr");
-            }
+            _ui.Print($"{Category} ticket price: {Price} kr");
         }
 
         private void GetGroupPricing()
@@ -77,23 +68,39 @@ namespace Exercise2
             for (int i = 0; i < NumberOfPeople; i++)
             {
                 ageOfPeople[i] = Util.AskForUInt($"What is the age of person {i + 1}?", _ui);
-
-                if (ageOfPeople[i] < 20)
-                {
-                    totalCost += TicketPriceHelpers.Youth;
-                }
-                else if (ageOfPeople[i] > 64)
-                {
-                    totalCost += TicketPriceHelpers.Senior;
-                }
-                else
-                {
-                    totalCost += TicketPriceHelpers.Adult;
-                }
+          
+                totalCost += TicketPriceHelpers.GetTicketInfo(ageOfPeople[i]).Price;
             }
 
             _ui.Print($"Number of people: {NumberOfPeople}");
             _ui.Print($"Total cost: {totalCost} kr");
+        }
+
+        private void PrintInput10Times()
+        {
+            string input = string.Empty;
+            bool continueInput = true;
+
+            _ui.Print("Please enter your text (between 1 and 20 characters)");
+
+            while (continueInput)
+            {
+                input = _ui.GetInput().Trim();
+
+                if (input.Length < 1 || input.Length > 20)
+                {
+                    _ui.Print($"Invalid. Please enter your text again (between 1 and 20 characters)");
+                }
+                else
+                {
+                    continueInput = false;
+                }
+            }
+
+            for (int i = 0; i < 10; i++)
+            {
+                _ui.Print($"{i + 1}. {input} ", newLine: false);
+            }
         }
 
         private void ShowMainMenu()

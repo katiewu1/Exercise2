@@ -2,7 +2,7 @@
 {
     public interface IUI
     {
+        void Print(string message, bool newLine = true);
         string GetInput();
-        void Print(string message);
     }
 }

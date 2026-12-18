@@ -7,9 +7,13 @@ namespace Exercise2.UI
 {
     public class ConsoleUI : IUI
     {
-        public void Print(string message)
+        public void Print(string message, bool newLine = true)
         {
-            Console.WriteLine(message);
+            if (newLine)
+                Console.WriteLine(message);
+            else
+                Console.Write(message);
+
         }
 
         public string GetInput()
