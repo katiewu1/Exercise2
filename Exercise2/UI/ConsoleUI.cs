@@ -18,7 +18,7 @@ namespace Exercise2.UI
 
         public string GetInput()
         {
-            return Console.ReadLine() ?? string.Empty;
+            return Console.ReadLine()?.Trim() ?? string.Empty;
         }
     }
 }

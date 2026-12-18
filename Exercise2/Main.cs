@@ -41,7 +41,7 @@ namespace Exercise2
                         PrintInput10Times();
                         break;
                     case MenuHelpers.PrintThirdWord:
-                        // User input a sentence, use Split(char). Split the sentence after each whitespace. Input should be saved as a var.
+                        SplitAndPrintTheThirdWord();
                         break;
                     default:
                         _ui.Print("Invalid choice. Please enter a valid option.");
@@ -85,7 +85,7 @@ namespace Exercise2
 
             while (continueInput)
             {
-                input = _ui.GetInput().Trim();
+                input = _ui.GetInput();
 
                 if (input.Length < 1 || input.Length > 20)
                 {
@@ -100,6 +100,21 @@ namespace Exercise2
             for (int i = 0; i < 10; i++)
             {
                 _ui.Print($"{i + 1}. {input} ", newLine: false);
+            }
+        }
+
+        private void SplitAndPrintTheThirdWord()
+        { 
+            var sentence = Util.AskForString("Please enter a sentence (minimum 3 words)", _ui);
+            var words = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries); // RemoveEmptyEntries ignore empty strings
+
+            if (words.Length >= 3)
+            {
+                _ui.Print($"The third word is: {words[2]}");
+            }
+            else
+            {
+                _ui.Print("The sentence does not contain at least three words.");
             }
         }
 
